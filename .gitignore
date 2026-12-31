@@ -1,0 +1,64 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local coding instructions
+/AGENTS.md
+/docs/playbooks/
+/docs/00-tasks.md
+
+# Dependencies, build output and coverage
+node_modules/
+.npm-cache/
+.maven-cache/
+coverage/
+*.tsbuildinfo
+/aora-exam-frontend/dist/
+/aora-exam-frontend/dist-ssr/
+/aora-exam-frontend/**/*.local
+/aora-exam-backend/**/target/
+/aora-exam-backend/**/build/
+!/aora-exam-backend/src/**/target/
+!/aora-exam-backend/src/**/build/
+/aora-exam-backend/.mvn/wrapper/maven-wrapper.jar
+/aora-exam-backend/HELP.md
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editors and operating systems
+.idea/
+*.iws
+*.iml
+*.ipr
+/.vscode/*
+!/.vscode/extensions.json
+/aora-exam-backend/.vscode/
+/aora-exam-frontend/.vscode/*
+!/aora-exam-frontend/.vscode/extensions.json
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+/aora-exam-backend/nbproject/private/
+/aora-exam-backend/nbbuild/
+/aora-exam-backend/dist/
+/aora-exam-backend/nbdist/
+/aora-exam-backend/.nb-gradle/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
