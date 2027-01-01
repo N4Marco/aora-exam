@@ -1,11 +1,5 @@
 # Phạm vi MVP và luồng nghiệp vụ
 
-## Mốc bàn giao
-
-- **01–28/01/2027** — phát triển và triển khai MVP.
-- **29/01/2027** — demo tại trường và xin dấu. Dùng hai tài khoản seed, một giáo viên và một học sinh, qua luồng đăng nhập thường.
-- Dùng thử thực tế với học sinh (nếu có) diễn ra sau demo. Các mốc dùng giờ Việt Nam.
-
 ## Phạm vi
 
 | Vai trò | Chức năng MVP |

@@ -21,5 +21,5 @@
 - [GitHub Actions CI](../.github/workflows/ci.yml) lọc theo đường dẫn với PR vào `develop`. Thay đổi workflow hoặc cấu hình chung thuộc cả hai nhóm sẽ chạy cả hai job.
 - Mọi PR vào `main` chạy cả hai job, gồm PR phát hành từ `develop` và PR hotfix.
 - Frontend chạy `npm ci`, ESLint tích hợp Prettier và `typecheck`. Kiểm thử giao diện thực hiện thủ công.
-- Backend chạy Maven `verify` với PostgreSQL cổng `5432` để chạy test.
+- Backend chạy Maven `verify`. Integration test dùng PostgreSQL do Testcontainers khởi tạo trên runner.
 - CD sẽ nằm trong `cd.yml` riêng để build image, push lên GHCR và triển khai theo quy trình Aora Wiki. Hiện production vẫn triển khai thủ công theo [README](../README.md#triển-khai-và-nghiệm-thu).

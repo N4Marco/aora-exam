@@ -31,15 +31,14 @@ src/
 │       ├── components/      # Giao diện riêng của feature
 │       ├── hooks/           # Hook đọc và ghi dữ liệu của feature
 │       ├── stores/          # Zustand hoặc context riêng khi có nhu cầu
-│       ├── types/           # DTO và kiểu nội bộ của feature
-│       └── index.ts         # Public API của feature
+│       └── types/           # DTO và kiểu nội bộ của feature
 ├── routes/                  # Trang gắn với URL, ghép các feature vào bố cục
 ├── router.tsx               # Cây route TanStack Router
 ├── App.tsx                  # Provider và khung ứng dụng
 └── main.tsx                 # Entry point
 ```
 
-Cây trên mô tả cấu trúc chuẩn. Mỗi feature chỉ có các thư mục con tương ứng với code thực tế. Route nhận tham số URL và ghép giao diện từ feature; feature sở hữu API, query hook và trạng thái nghiệp vụ của mình. Module khác dùng các thành phần công khai qua `index.ts` của feature. Một thành phần chỉ nằm ở cấp `src/` khi thật sự dùng chung.
+Cây trên mô tả cấu trúc chuẩn. Mỗi feature chỉ có các thư mục con tương ứng với code thực tế. Route nhận tham số URL và ghép giao diện từ feature; feature sở hữu API, query hook và trạng thái nghiệp vụ của mình. Import trực tiếp từ file khai báo bằng alias `@/` trỏ tới `src/`. Một thành phần chỉ nằm ở cấp `src/` khi thật sự dùng chung.
 
 ## Backend và dữ liệu
 
