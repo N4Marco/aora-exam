@@ -2,11 +2,13 @@
 .env
 .env.*
 !.env.example
+!.env.local.example
 
 # Local coding instructions
 /AGENTS.md
 /docs/playbooks/
 /docs/00-tasks.md
+quick-cmd.txt
 
 # Dependencies, build output and coverage
 node_modules/

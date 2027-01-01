@@ -103,5 +103,3 @@ Xem [cách lưu và chốt lượt](02-database.md#nhất-quán-khi-chấm-và-�
 - Học sinh luôn thấy điểm và ba số đếm. Nếu đề bật xem đáp án, học sinh thấy lựa chọn của mình, đáp án đúng và lời giải nếu có. Nếu tắt, chỉ thấy tổng hợp. Lịch sử sắp lượt mới nhất trước và giữ từng lần thử.
 - Giáo viên xem bảng điểm và thống kê đề mình tạo. Admin xem cùng thông tin cho mọi đề trong trường. Thống kê tính theo lượt đã chốt, gồm số lượt, điểm trung bình, phổ điểm theo khoảng một điểm và các câu có số lượt chọn sai nhiều nhất. Bỏ trống được đếm riêng. Chưa có lượt thì điểm trung bình để trống.
 - Khi nhiều lượt cùng hết giờ, API chốt một lô trong phạm vi đang xem và báo còn chờ tổng hợp nếu chưa xử lý hết. Khi xem chi tiết một lượt đã hết giờ, kết quả của lượt đó được chốt ngay.
-
-Xem [hạ tầng và tiêu chí kiểm tải](04-tech-stack.md#kiểm-tải-và-dung-lượng) cho bản luyện đề tại nhà.

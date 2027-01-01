@@ -4,14 +4,14 @@ import {
   createRouter,
   Outlet
 } from '@tanstack/react-router'
-import App from './App.tsx'
+import HomePage from './routes/HomePage.tsx'
 
 const rootRoute = createRootRoute({ component: Outlet })
 
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  component: App
+  component: HomePage
 })
 
 const routeTree = rootRoute.addChildren([indexRoute])

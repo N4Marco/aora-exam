@@ -1,4 +1,4 @@
-package com.n4marco.aoraexambackend.core.config;
+package com.n4marco.aoraexambackend.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

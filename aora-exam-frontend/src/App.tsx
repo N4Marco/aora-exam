@@ -1,9 +1,18 @@
-﻿import { Typography } from 'antd'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { RouterProvider } from '@tanstack/react-router'
+import { App as AntdApp, ConfigProvider } from 'antd'
+import { schoolTheme } from './config/school-theme.ts'
+import { queryClient } from './lib/query-client.ts'
+import { router } from './router.tsx'
 
 export default function App() {
   return (
-    <main className='mx-auto max-w-5xl px-4 py-8 sm:px-6'>
-      <Typography.Title>Aora Exam</Typography.Title>
-    </main>
+    <ConfigProvider theme={schoolTheme}>
+      <AntdApp>
+        <QueryClientProvider client={queryClient}>
+          <RouterProvider router={router} />
+        </QueryClientProvider>
+      </AntdApp>
+    </ConfigProvider>
   )
 }

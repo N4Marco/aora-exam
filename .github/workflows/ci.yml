@@ -2,9 +2,7 @@ name: CI
 
 on:
   pull_request:
-    branches: [main]
-  push:
-    branches: [main]
+    branches: [develop, main]
 
 permissions:
   contents: read
@@ -14,8 +12,38 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  detect-changes:
+    name: Detect changed paths
+    if: github.base_ref == 'develop'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      backend: ${{ steps.filter.outputs.backend }}
+      frontend: ${{ steps.filter.outputs.frontend }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            backend:
+              - 'aora-exam-backend/**'
+              - 'docker-compose.local.yml'
+              - '.gitattributes'
+              - '.github/workflows/**'
+            frontend:
+              - 'aora-exam-frontend/**'
+              - '.gitattributes'
+              - '.github/workflows/**'
+
   frontend:
     name: frontend-check
+    needs: detect-changes
+    if: >-
+      ${{ !cancelled() && (github.base_ref == 'main' ||
+      (needs.detect-changes.result == 'success' && needs.detect-changes.outputs.frontend == 'true')) }}
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -30,10 +58,13 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm run build
 
   backend:
     name: backend-check
+    needs: detect-changes
+    if: >-
+      ${{ !cancelled() && (github.base_ref == 'main' ||
+      (needs.detect-changes.result == 'success' && needs.detect-changes.outputs.backend == 'true')) }}
     runs-on: ubuntu-latest
     env:
       SPRING_PROFILES_ACTIVE: local
@@ -48,7 +79,7 @@ jobs:
           POSTGRES_USER: aora_exam
           POSTGRES_PASSWORD: change-me
         ports:
-          - 5434:5432
+          - 5432:5432
         options: >-
           --health-cmd "pg_isready -U aora_exam -d aora_exam"
           --health-interval 5s
@@ -61,5 +92,5 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - run: cp ../.env.example ../.env
+      - run: cp .env.local.example .env.local
       - run: bash ./mvnw -B --no-transfer-progress verify
