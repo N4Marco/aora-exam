@@ -41,7 +41,7 @@ npm run lint -- --fix
 npm run typecheck
 ```
 
-Với backend, dùng `mvnw verify` khi PostgreSQL thử nghiệm đã sẵn sàng và profile `local` đã được chọn. CI dùng PostgreSQL riêng cho job backend.
+Với backend, `mvnw test` chạy cả unit test và integration test. Integration test cần Docker để Testcontainers tạo PostgreSQL riêng, chạy migration chính và dùng dữ liệu do test tạo. Chạy riêng unit test bằng `mvnw "-Dtest=*ServiceTest" test`. CI dùng `mvnw verify`.
 
 ## Tài liệu dự án
 

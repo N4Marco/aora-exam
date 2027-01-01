@@ -2,6 +2,8 @@
 
 ## Quy ước API chung
 
+Trong DTO phản hồi, trường chuỗi thiếu giá trị vẫn xuất hiện với giá trị `null`, ví dụ `"logoUrl": null`. Trường kiểu mảng hoặc danh sách luôn là mảng JSON, dùng `[]` khi không có phần tử. Khi ánh xạ DTO, chuẩn hóa danh sách vắng thành danh sách rỗng và giữ nguyên các trường chuỗi nullable trong JSON.
+
 Prefix `/api/v1/schools/{schoolSlug}` áp dụng cho mọi đường dẫn trong bảng. Slug được server ánh xạ sang trường. Với request xác thực, trường trên URL phải khớp trường của phiên. Tên tài nguyên dùng số nhiều, định danh UUID. Request/response JSON dùng `camelCase`; thời gian dùng ISO 8601 UTC. Tài nguyên mới trả `201`; thao tác trả trạng thái/kết quả trả `200`; thao tác rỗng dùng `204`.
 
 Danh sách dùng `page` từ 0, `size` mặc định 20 và tối đa 100, trả `items`, `page`, `size`, `total`. Sort có danh sách được phép và khóa phụ ổn định. Lỗi JSON trả `timestamp` theo UTC (ISO 8601), `status`, `errorCode`, `message` và `path`. Lỗi kiểm tra dữ liệu đầu vào trả `400 VALIDATION_FAILED` và thêm `errors`, một object ánh xạ tên trường tới thông báo. Khi không có lỗi theo trường, bỏ `errors`. `400` cho request sai hình dạng, `401` khi thiếu/hết xác thực, `403` với thao tác bị cấm trong phạm vi đã biết, `404` nếu tài nguyên không tồn tại hoặc nằm ngoài phạm vi được đọc, `409` khi xung đột trạng thái/phiên bản, `413` cho file quá lớn, `429` khi vượt giới hạn.

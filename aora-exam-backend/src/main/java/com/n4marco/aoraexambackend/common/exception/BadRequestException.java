@@ -1,7 +1,10 @@
 package com.n4marco.aoraexambackend.common.exception;
 
+import lombok.Getter;
+
 public class BadRequestException extends RuntimeException {
 
+    @Getter
     private final String code;
 
     public BadRequestException(String code, String message) {
@@ -9,7 +12,4 @@ public class BadRequestException extends RuntimeException {
         this.code = code;
     }
 
-    public String getCode() {
-        return code;
-    }
 }
